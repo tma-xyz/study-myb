@@ -327,7 +327,9 @@ const showShell=on=>$('#shell').classList.toggle('hidden',!on);
 const AUTH_ERR={'Invalid login credentials':'Email atau password salah','Email not confirmed':'Email belum dikonfirmasi. Cek inbox/spam kamu.','User already registered':'Email ini sudah terdaftar. Silakan masuk.',
   'Signup requires a valid password':'Password tidak valid','Failed to fetch':'Tidak bisa terhubung ke Supabase. Periksa internet kamu.'};
 const authErr=m=>AUTH_ERR[m]||(/rate limit|too many/i.test(m)?'Terlalu banyak percobaan. Coba lagi beberapa menit lagi.':/at least 6/i.test(m)?'Password minimal 6 karakter':m);
-function togglePw(id,btn){const i=$(id);if(!i)return;const show=i.type==='password';i.type=show?'text':'password';btn.textContent=show?'🙈':'👁'}
+const EYE_ON=`<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`;
+const EYE_OFF=`<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.4 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.6 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><line x1="2" x2="22" y1="2" y2="22"/></svg>`;
+function togglePw(id,btn){const i=$(id);if(!i)return;const show=i.type==='password';i.type=show?'text':'password';btn.innerHTML=show?EYE_OFF:EYE_ON}
 function showAuth(mode){const a=$('#auth');if(!mode){a.classList.add('hidden');a.classList.remove('auth-bg');a.innerHTML='';return}
   const reg=mode==='register',cfg=SUPABASE_URL.includes('YOUR-PROJECT')||SUPABASE_ANON_KEY.includes('YOUR-ANON');
   a.classList.remove('hidden');a.classList.add('auth-bg');
@@ -345,8 +347,8 @@ function showAuth(mode){const a=$('#auth');if(!mode){a.classList.add('hidden');a
     <label class="k" style="margin-top:0">Email</label>
     <input id="au-e" type="email" placeholder="nama@email.com" autocomplete="email" required autofocus>
     <label class="k">Password</label>
-    <div class="pw-wrap"><input id="au-p" type="password" placeholder="Minimal 6 karakter" autocomplete="${reg?'new-password':'current-password'}" required minlength="6"><button type="button" class="pw-eye" onclick="togglePw('#au-p',this)" title="Lihat/sembunyikan password">👁</button></div>
-    ${reg?'<label class="k">Ulangi Password</label><div class="pw-wrap"><input id="au-p2" type="password" placeholder="Ketik ulang password" autocomplete="new-password" required minlength="6"><button type="button" class="pw-eye" onclick="togglePw(\'#au-p2\',this)" title="Lihat/sembunyikan password">👁</button></div>':''}
+    <div class="pw-wrap"><input id="au-p" type="password" placeholder="Minimal 6 karakter" autocomplete="${reg?'new-password':'current-password'}" required minlength="6"><button type="button" class="pw-eye" onclick="togglePw('#au-p',this)" title="Lihat/sembunyikan password">${EYE_ON}</button></div>
+    ${reg?`<label class="k">Ulangi Password</label><div class="pw-wrap"><input id="au-p2" type="password" placeholder="Ketik ulang password" autocomplete="new-password" required minlength="6"><button type="button" class="pw-eye" onclick="togglePw('#au-p2',this)" title="Lihat/sembunyikan password">${EYE_ON}</button></div>`:''}
     <div id="au-msg" class="text-sm mt-3 min-h-[1.25rem] ${cfg?'text-red-400':''}">${cfg?'SUPABASE_URL & SUPABASE_ANON_KEY di bagian atas app.js belum diisi.':''}</div>
     <button id="au-b" type="submit" class="btn pri w-full mt-2 font-semibold" ${cfg?'disabled':''}>${reg?'Daftar Sekarang':'Masuk'}</button>
   </form>
